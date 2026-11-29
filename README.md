@@ -28,4 +28,4 @@ https://drug.drtsengshihting.com — 把健保署「藥品給付規定（整份�
 
 手動：`python3 -I tools/update.py [--force] [--no-deploy]`，log 在 `work/update.log`。
 
-**已知缺口**：健保署若改用新的 PDF 連結發布新版，而版本頁又讀不到，腳本只會繼續比對舊連結。發現新版時，把新連結填進 `public/version.json` 的 `pdf_url` 後跑一次 `--force`。
+**新版偵測**：版本頁讀不到時，靠 claude.ai 舊排程（用 Chrome 讀版本頁）把新版存成 `~/Library/CloudStorage/Dropbox/Mac/Downloads/nhi_drug_rules_<版本>.pdf`；`update.py` 每晚掃這裡，版號大於本站就用它重建。之後若舊連結仍回舊版，腳本不會倒退，而是標 error 並通知「請把新 PDF 連結填進 `public/version.json` 的 `pdf_url`」。
