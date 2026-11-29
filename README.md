@@ -18,7 +18,7 @@ https://drug.drtsengshihting.com — 把健保署「藥品給付規定（整份�
 
 ## 自動更新
 
-`tools/update.py` 由 launchd（`~/Library/LaunchAgents/com.drtseng.nhi-drug-rules.plist`）每天執行：
+`tools/update.py` 由 launchd（`~/Library/LaunchAgents/com.atingdoctor.nhi-drug-rules.plist`）每天 21:10 執行：
 
 1. 嘗試讀版本頁找新 PDF 連結（通常被 Cloudflare challenge 擋，屬預期，不繞過）；讀不到就用 `version.json` 的 `pdf_url`
 2. 下載 PDF，**以 sha256 比對**（健保署會在同一版號下靜默修正內容）
