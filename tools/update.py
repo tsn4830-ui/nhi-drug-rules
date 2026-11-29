@@ -19,6 +19,7 @@ DJ = os.path.join(PUB, "data.json")
 PAGE = "https://www.nhi.gov.tw/ch/np-2508-1.html"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 ENV = os.path.expanduser("~/.config/nhi-drug-rules.env")  # 可放 NTFY_URL=https://.../topic
+DROP = os.path.expanduser("~/Library/CloudStorage/Dropbox/Mac/Downloads")  # claude.ai 舊排程存新版 PDF 的地方
 SECS = set(["0", "A"] + [str(i) for i in range(1, 16)])
 
 def now():
@@ -68,6 +69,22 @@ def page_lookup():
         log("版本頁讀不到（預期中，Cloudflare challenge）：", e)
     return None, None
 
+def vkey(ver):
+    return tuple(int(x) for x in ver.split("."))
+
+def dropbox_newer(site_ver):
+    """claude.ai 排程（能用 Chrome 讀版本頁）偵測到新版時會存 nhi_drug_rules_<版本>.pdf；
+    取版本號大於本站的最新一份。回傳 (版本, 路徑) 或 (None, None)。"""
+    best = (None, None)
+    try:
+        for f in os.listdir(DROP):
+            m = re.fullmatch(r"nhi_drug_rules_(\d{2,3}\.\d{1,2}\.\d{1,2})\.pdf", f)
+            if m and vkey(m.group(1)) > vkey(site_ver) and (best[0] is None or vkey(m.group(1)) > vkey(best[0])):
+                best = (m.group(1), os.path.join(DROP, f))
+    except Exception as e:
+        log("讀不到 Dropbox 下載夾：", e)
+    return best
+
 def validate(data, prev_n):
     n = len(data)
     secs = Counter(e["s"] for e in data)
@@ -91,10 +108,18 @@ def main():
     if page_ver:
         v["latest_seen"] = page_ver
 
+    drop_ver, drop_path = dropbox_newer(v["site_version"])
     try:
-        st, ct, pdf = get(pdf_url)
-        if "pdf" not in ct or not pdf.startswith(b"%PDF"):
-            raise RuntimeError(f"不是 PDF（{ct}）")
+        if drop_path:
+            log("採用舊排程下載的新版", drop_path)
+            pdf = open(drop_path, "rb").read()
+            v["latest_seen"] = drop_ver
+            if not pdf.startswith(b"%PDF"):
+                raise RuntimeError(f"{drop_path} 不是 PDF")
+        else:
+          st, ct, pdf = get(pdf_url)
+          if "pdf" not in ct or not pdf.startswith(b"%PDF"):
+              raise RuntimeError(f"不是 PDF（{ct}）")
     except Exception as e:
         v["status"] = "error"; v["note"] = f"PDF 下載失敗：{e}"
         json.dump(v, open(VJ, "w"), ensure_ascii=False)
@@ -117,6 +142,14 @@ def main():
     text = open(src, encoding="utf-8").read()
     m = re.search(r"(\d{2,3}\.\d{1,2}\.\d{1,2})更新", text)
     ver = m.group(1) if m else (page_ver or v["site_version"])
+    if vkey(ver) < vkey(v["site_version"]):
+        # 已用 Dropbox 的新版重建過，但 pdf_url 還指向舊版 → 不可倒退
+        v["status"] = "error"
+        v["note"] = f"pdf_url 仍是舊版 {ver}（本站 {v['site_version']}），請把新 PDF 連結填進 version.json"
+        json.dump(v, open(VJ, "w"), ensure_ascii=False)
+        publish(v, deploy, "check")
+        notify("健保給付規定：PDF 連結需更新", v["note"])
+        return 1
     pages = int(re.search(r"Pages:\s+(\d+)", sh("pdfinfo", pdf_path).stdout).group(1))
     out = os.path.join(WORK, "data.json")
     sh(sys.executable, "-I", os.path.join(ROOT, "tools", "parse.py"), src, out, os.path.join(WORK, "secs.json"))
