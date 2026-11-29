@@ -1,0 +1,9 @@
+*.pdf
+work/
+src.txt
+secs.json
+.wrangler/
+node_modules/
+.DS_Store
+HANDOFF.md
+__pycache__/

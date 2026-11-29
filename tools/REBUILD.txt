@@ -1,0 +1,7 @@
+重建流程（給排程用）
+1. 新版 PDF 放在工作目錄 new.pdf
+2. pdftotext -layout new.pdf src.txt
+3. 將 parse_py.txt 存成 parse.py 後執行 python3 -I parse.py src.txt data.json secs.json
+4. 檢查：條目數 > 600、各節（0,1..15,A）皆有條目、5.1.3 存在
+5. version.json：site_version=latest_seen=新版、status=ok、pages=PDF頁數、entries=條目數、checked_at=現在、pdf_url=新連結、note="已自動重建"
+6. publish_files patch：data.json、version.json

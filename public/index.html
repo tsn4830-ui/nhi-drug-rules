@@ -1,0 +1,235 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>健保藥品給付規定查詢</title>
+<style>
+:root{--bg:#f7f6f3;--panel:#fff;--ink:#1f2328;--mute:#6b6f76;--line:#e3e1dc;--acc:#0b6e69;--acc2:#e6f2f1;--mark:#ffe58a}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--panel:#1e2125;--ink:#e6e6e6;--mute:#9aa0a6;--line:#2e3237;--acc:#4fc1b9;--acc2:#1d3433;--mark:#7a6513}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:15px;line-height:1.6}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+h1{font-size:17px;margin:0;font-weight:700}
+.badge{font-size:12px;background:var(--acc2);color:var(--acc);padding:2px 8px;border-radius:99px;font-weight:600}
+.src{font-size:13px;color:var(--mute)}
+.src a{color:var(--acc)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#q{flex:1 1 320px;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#q:focus{outline:2px solid var(--acc);border-color:transparent}
+select,button{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+label.chk{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px}
+.wrap{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 130px)}
+nav{border-right:1px solid var(--line);background:var(--panel);overflow:auto;max-height:calc(100vh - 130px);position:sticky;top:130px;font-size:13.5px}
+nav details{border-bottom:1px solid var(--line)}
+nav summary{padding:8px 12px;cursor:pointer;font-weight:600}
+nav summary:hover{background:var(--acc2)}
+nav a{display:block;padding:3px 12px 3px 20px;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav a:hover,nav a.on{background:var(--acc2);color:var(--acc)}
+nav a.l3{padding-left:30px;color:var(--mute)}
+nav a.l4{padding-left:40px;color:var(--mute)}
+main{padding:14px 18px;min-width:0}
+#stat{color:var(--mute);font-size:13px;margin-bottom:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.hd{display:flex;gap:10px;align-items:baseline;cursor:pointer;flex-wrap:wrap}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--acc);font-weight:700;white-space:nowrap}
+.ttl{font-weight:600;flex:1;min-width:200px}
+.meta{font-size:12px;color:var(--mute);white-space:nowrap}
+.snip{font-size:13.5px;color:var(--mute);margin-top:4px}
+.snip div{margin:2px 0}
+.body{white-space:pre-wrap;word-break:break-word;font-size:14.5px;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;overflow-x:auto}
+mark{background:var(--mark);color:inherit;border-radius:2px}
+.tools{display:flex;gap:6px;margin-top:8px}
+.tools button{font-size:12px;padding:3px 8px}
+.empty{color:var(--mute);padding:30px;text-align:center}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:14px 18px;font-size:13.5px;color:var(--mute)}
+footer h2{font-size:14px;margin:0 0 6px;color:var(--ink)}
+footer ul{margin:0;padding-left:18px}
+footer a{color:var(--acc)}
+#vstat{font-size:12.5px;margin-top:6px;padding:5px 10px;border-radius:8px;background:var(--acc2);color:var(--acc)}
+#vstat.new{background:#fde2e1;color:#a4161a;font-weight:600}
+#vstat.err{background:#fff3cd;color:#7a5b00}
+#vstat:empty{display:none}
+#menuBtn{display:none}
+.help{font-size:13px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.help b{color:var(--ink)}
+@media (max-width:820px){
+ .wrap{grid-template-columns:1fr}
+ nav{display:none;position:static;max-height:60vh}
+ nav.open{display:block}
+ #menuBtn{display:inline-block}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <h1>健保藥品給付規定查詢</h1>
+  <span class="badge">收錄版本：<span class="sv">115.10.22</span> 更新</span>
+  <span class="src">來源：<a href="https://www.nhi.gov.tw/ch/np-2508-1.html" target="_blank" rel="noopener">健保署 藥品給付規定（點此確認有無新版）</a></span>
+ </div>
+ <div class="bar">
+  <button id="menuBtn" type="button">目錄</button>
+  <input id="q" type="search" placeholder="關鍵字（空格分隔＝同時符合），例：GLP-1 eGFR、5.1.3、dapagliflozin" autocomplete="off">
+  <select id="sec"><option value="">全部章節</option></select>
+  <label class="chk"><input type="checkbox" id="titleOnly">只搜標題／代碼</label>
+ </div>
+ <div class="chips" id="chips"></div>
+ <div id="vstat"></div>
+</header>
+<div class="wrap">
+ <nav id="nav"></nav>
+ <main>
+  <div id="stat">載入中…</div>
+  <div id="out"></div>
+ </main>
+</div>
+<footer>
+ <h2>健保署官方查詢連結</h2>
+ <ul>
+  <li><a href="https://www.nhi.gov.tw/ch/np-2508-1.html" target="_blank" rel="noopener">藥品給付規定（最新版下載、確認更新）</a>　https://www.nhi.gov.tw/ch/np-2508-1.html</li>
+  <li><a href="https://info.nhi.gov.tw/INAE3000/INAE3000S01" target="_blank" rel="noopener">健保用藥品項查詢（藥品代碼、藥價、成分、劑型）</a>　https://info.nhi.gov.tw/INAE3000/INAE3000S01</li>
+  <li><a href="https://www.nhi.gov.tw/" target="_blank" rel="noopener">衛生福利部中央健康保險署 全球資訊網</a>　https://www.nhi.gov.tw/</li>
+ </ul>
+ <div style="margin-top:8px">本頁內容整理自 <span class="sv">115.10.22</span> 更新版藥品給付規定 PDF（<span class="pg">427</span> 頁），僅供查詢參考；申報與給付以健保署公告為準。</div>
+</footer>
+<script>
+const SECS={"0":"藥品給付規定通則","1":"神經系統藥物","2":"心臟血管及腎臟藥物","3":"代謝及營養劑","4":"血液治療藥物","5":"激素及影響內分泌機轉藥物","6":"呼吸道藥物","7":"腸胃藥物","8":"免疫製劑","9":"抗癌瘤藥物","10":"抗微生物劑","11":"解毒劑","12":"耳鼻喉科製劑","13":"皮膚科製劑","14":"眼科製劑","15":"婦科製劑","A":"附表"};
+const ORDER=["0","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","A"];
+const QUICK=[["115年修訂","115/"],["114年修訂","114/"],["SGLT2","SGLT2"],["GLP-1","GLP-1"],["Insulin","insulin"],["eGFR","eGFR"],["事前審查","事前審查"]];
+let D=[],N=[],SV="115.10.22",PAGES=427;
+const norm=s=>s.normalize("NFKC").toLowerCase();
+const cmp=s=>norm(s).replace(/[\s\-‐–_]/g,"");
+const tRe=t=>[...t].map(reEsc).join("[\\s\\-‐–_]*");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const $=id=>document.getElementById(id);
+const secLabel=s=>s==="0"?"通則":s==="A"?"附表":"第"+s+"節";
+
+// highlight on NFKC-normalized text (keeps original chars when length-preserving)
+function hl(text,terms){
+  if(!terms.length) return esc(text);
+  const n=norm(text);
+  if(n.length!==text.length){ // fallback: highlight on normalized
+    return hlRaw(text,terms);
+  }
+  const re=new RegExp(terms.map(tRe).join("|"),"g");
+  let out="",last=0,m;
+  while((m=re.exec(n))){ if(!m[0].length){re.lastIndex++;continue}
+    out+=esc(text.slice(last,m.index))+"<mark>"+esc(text.slice(m.index,m.index+m[0].length))+"</mark>";last=m.index+m[0].length;}
+  return out+esc(text.slice(last));
+}
+function hlRaw(text,terms){
+  return esc(text).replace(new RegExp(terms.map(tRe).join("|"),"gi"),m=>"<mark>"+m+"</mark>");
+}
+
+function buildNav(){
+  const nav=$("nav");let h="";
+  for(const s of ORDER){
+    const items=D.filter(e=>e.s===s);
+    if(!items.length) continue;
+    h+=`<details${s==="5"?" open":""}><summary>${secLabel(s)} ${esc(SECS[s]||"")}</summary>`;
+    for(const e of items){
+      if(/^第\d+節$/.test(e.c)) continue;
+      const lv=e.s==="A"||e.s==="0"?2:Math.min(e.c.split(".").length,4);
+      h+=`<a href="#e${e.i}" class="l${lv}" title="${esc(e.c+" "+e.t)}">${esc(e.c)} ${esc(e.t)}</a>`;
+    }
+    h+="</details>";
+  }
+  nav.innerHTML=h;
+  const sel=$("sec");
+  for(const s of ORDER) sel.insertAdjacentHTML("beforeend",`<option value="${s}">${secLabel(s)} ${esc(SECS[s])}</option>`);
+  $("chips").innerHTML=QUICK.map(([l,q])=>`<button class="chip" data-q="${esc(q)}">${esc(l)}</button>`).join("");
+  $("chips").onclick=ev=>{const q=ev.target.dataset.q;if(q!=null){$("q").value=q;run()}};
+}
+
+function card(e,terms,open){
+  let snip="";
+  if(terms.length&&!open){
+    const lines=e.x.split("\n"),nl=lines.map(cmp),hits=[];
+    for(let k=0;k<lines.length&&hits.length<4;k++) if(terms.some(t=>nl[k].includes(t))) hits.push(lines[k].trim());
+    snip=`<div class="snip">${hits.map(l=>"<div>…"+hl(l,terms)+"</div>").join("")}</div>`;
+  }
+  return `<div class="card" id="c${e.i}"><div class="hd" data-i="${e.i}"><span class="code">${hl(e.c,terms)}</span><span class="ttl">${hl(e.t,terms)}</span><span class="meta">${secLabel(e.s)}・PDF 第${e.p}頁${e.hits?"・"+e.hits+" 處":""}</span></div>${snip}${open?body(e,terms):""}</div>`;
+}
+function body(e,terms){
+  return `<div class="body">${hl(e.x,terms)}</div><div class="tools"><button data-copy="${e.i}">複製全文</button><button data-link="${e.i}">此條連結</button></div>`;
+}
+
+let curTerms=[];
+function run(){
+  const raw=$("q").value.trim(),sec=$("sec").value,to=$("titleOnly").checked;
+  const terms=raw?norm(raw).split(/\s+/).map(cmp).filter(Boolean):[];
+  curTerms=terms;
+  if(!terms.length){
+    const list=D.filter(e=>!sec||e.s===sec);
+    if(!sec){$("stat").textContent=`共 ${D.length} 條目，${PAGES} 頁。輸入關鍵字搜尋，或由左側目錄瀏覽。`;
+      $("out").innerHTML=`<div class="help"><b>使用方式</b><br>空格分隔多個關鍵字＝條目需同時包含全部字詞（不分大小寫、全半形）。<br>可輸入條文代碼（如 5.1.3）、藥名、適應症、日期（如 115/11/1 找特定生效日修訂）。<br>點條目標題展開全文；「此條連結」可複製直達網址。<br><b>提醒</b>：本頁內容為 ${SV} 版本，臨床與申報前請以健保署最新公告為準。</div>`;return;}
+    $("stat").textContent=`${secLabel(sec)}：${list.length} 條目`;
+    $("out").innerHTML=list.map(e=>card(e,[],false)).join("");return;
+  }
+  const res=[];
+  for(const e of D){
+    if(sec&&e.s!==sec) continue;
+    const hay=to?e.nc+"|"+e.nt:e.nc+"|"+e.nt+"|"+e.nx;
+    if(!terms.every(t=>hay.includes(t))) continue;
+    let hits=0;for(const t of terms){let p=0;while((p=hay.indexOf(t,p))>-1){hits++;p+=t.length}}
+    const titleHit=terms.some(t=>(e.nc+"|"+e.nt).includes(t));
+    res.push(Object.assign({},e,{hits,score:hits+(titleHit?1000:0)+(e.nc===terms[0]?5000:0)}));
+  }
+  res.sort((a,b)=>b.score-a.score||a.i-b.i);
+  $("stat").textContent=`找到 ${res.length} 條目${res.length>200?"（顯示前 200）":""}`;
+  $("out").innerHTML=res.length?res.slice(0,200).map(e=>card(e,terms,res.length===1)).join(""):`<div class="empty">沒有同時符合「${esc(raw)}」的條目</div>`;
+}
+
+function show(i){
+  const e=D[i];if(!e) return;
+  $("out").innerHTML=card(e,curTerms,true);
+  $("stat").textContent=`${secLabel(e.s)} ${SECS[e.s]}`;
+  document.querySelectorAll("nav a.on").forEach(a=>a.classList.remove("on"));
+  const a=document.querySelector(`nav a[href="#e${i}"]`);if(a){a.classList.add("on");a.closest("details").open=true}
+  window.scrollTo(0,0);
+}
+
+document.addEventListener("click",async ev=>{
+  const hd=ev.target.closest(".hd");
+  if(hd){const c=hd.parentElement,b=c.querySelector(".body");
+    if(b){b.nextElementSibling.remove();b.remove();c.querySelector(".snip")?.classList.remove("hide")}
+    else{const s=c.querySelector(".snip");if(s)s.remove();c.insertAdjacentHTML("beforeend",body(D[+hd.dataset.i],curTerms))}
+    return;}
+  const cp=ev.target.dataset.copy,lk=ev.target.dataset.link;
+  if(cp!=null||lk!=null){const e=D[+(cp??lk)];
+    const txt=cp!=null?`${e.c} ${e.t}\n${e.x}\n（健保藥品給付規定 ${SV}版）`:location.href.split("#")[0]+"#e"+e.i;
+    try{await navigator.clipboard.writeText(txt);ev.target.textContent="已複製"}catch(_){ev.target.textContent="無法複製"}
+    setTimeout(()=>ev.target.textContent=cp!=null?"複製全文":"此條連結",1500);}
+  if(ev.target.closest("nav a")&&window.innerWidth<=820) $("nav").classList.remove("open");
+});
+$("menuBtn").onclick=()=>$("nav").classList.toggle("open");
+let tm;$("q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(run,200)});
+$("sec").onchange=run;$("titleOnly").onchange=run;
+function route(){const m=location.hash.match(/^#e(\d+)$/);if(m)show(+m[1]);}
+window.addEventListener("hashchange",route);
+
+fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(v=>{
+  const el=$("vstat");
+  if(v.site_version){SV=v.site_version;document.querySelectorAll(".sv").forEach(x=>x.textContent=SV)}
+  if(v.pages){PAGES=v.pages;document.querySelectorAll(".pg").forEach(x=>x.textContent=PAGES)}
+  if(!$("q").value.trim()&&!$("sec").value&&!location.hash&&D.length)run();
+  if(v.status==="new"){el.className="new";el.innerHTML=`⚠ 健保署已發布 ${esc(v.latest_seen)} 更新版，本站內容仍為 ${esc(v.site_version)}。<a href="${esc(v.source_page)}" target="_blank" rel="noopener">前往下載</a>（最後檢查：${esc(v.checked_at)}）`;}
+  else if(v.status==="error"){el.className="err";el.textContent=`自動檢查失敗（${v.checked_at}）：${v.note||"無法讀取健保署頁面"}，請手動確認。`;}
+  else{el.className="";el.textContent=`自動監測：${v.checked_at} 檢查，健保署最新版為 ${v.latest_seen}，本站已是最新。`;}
+}).catch(()=>{});
+fetch("data.json").then(r=>r.json()).then(d=>{
+  D=d.map((e,i)=>Object.assign(e,{i,nc:cmp(e.c),nt:cmp(e.t),nx:cmp(e.x)}));
+  buildNav();run();route();
+}).catch(err=>{$("stat").textContent="資料載入失敗："+err});
+</script>
+</body>
+</html>
+
+</body></html>

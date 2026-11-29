@@ -1,0 +1,7 @@
+{
+  "name": "nhi-drug-rules",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public" },
+  "workers_dev": true,
+  "routes": [{ "pattern": "drug.drtsengshihting.com", "custom_domain": true }]
+}
