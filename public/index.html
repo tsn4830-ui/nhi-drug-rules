@@ -1,10 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>健保藥品給付規定查詢</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#f7f6f3;--panel:#fff;--ink:#1f2328;--mute:#6b6f76;--line:#e3e1dc;--acc:#0b6e69;--acc2:#e6f2f1;--mark:#ffe58a}
 @media (prefers-color-scheme:dark){:root{--bg:#16181b;--panel:#1e2125;--ink:#e6e6e6;--mute:#9aa0a6;--line:#2e3237;--acc:#4fc1b9;--acc2:#1d3433;--mark:#7a6513}}
@@ -17,6 +18,8 @@ header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px
 .avatar img{position:absolute;max-width:none;width:154%;height:auto;left:-30%;top:-29%}
 @media(max-width:820px){.avatar{width:50px;height:50px}}
 h1{font-size:17px;margin:0;font-weight:700}
+.credit{display:flex;align-items:center;gap:8px;margin-top:10px}
+.credit img{width:28px;height:28px;border-radius:50%}
 .badge{font-size:12px;background:var(--acc2);color:var(--acc);padding:2px 8px;border-radius:99px;font-weight:600}
 .src{font-size:13px;color:var(--mute)}
 .src a{color:var(--acc)}
@@ -104,6 +107,7 @@ footer a{color:var(--acc)}
   <li><a href="https://www.nhi.gov.tw/" target="_blank" rel="noopener">衛生福利部中央健康保險署 全球資訊網</a>　https://www.nhi.gov.tw/</li>
  </ul>
  <div style="margin-top:8px">本頁內容整理自 <span class="sv">115.10.22</span> 更新版藥品給付規定 PDF（<span class="pg">427</span> 頁），僅供查詢參考；申報與給付以健保署公告為準。</div>
+ <div class="credit"><img src="logo.png" alt="" width="28" height="28"><span>整理製作：光田綜合醫院 新陳代謝科 曾士婷醫師（<a href="https://hub.drtsengshihting.com/" target="_blank" rel="noopener">阿婷醫師的讀書筆記</a>）</span></div>
 </footer>
 <script>
 const SECS={"0":"藥品給付規定通則","1":"神經系統藥物","2":"心臟血管及腎臟藥物","3":"代謝及營養劑","4":"血液治療藥物","5":"激素及影響內分泌機轉藥物","6":"呼吸道藥物","7":"腸胃藥物","8":"免疫製劑","9":"抗癌瘤藥物","10":"抗微生物劑","11":"解毒劑","12":"耳鼻喉科製劑","13":"皮膚科製劑","14":"眼科製劑","15":"婦科製劑","A":"附表"};
@@ -238,5 +242,3 @@ fetch("data.json").then(r=>r.json()).then(d=>{
 </script>
 </body>
 </html>
-
-</body></html>

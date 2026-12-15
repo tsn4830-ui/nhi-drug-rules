@@ -7,3 +7,5 @@ node_modules/
 .DS_Store
 HANDOFF.md
 __pycache__/
+promo/
+.claude/
