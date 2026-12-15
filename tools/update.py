@@ -182,8 +182,15 @@ def publish(v, deploy, kind):
     sh("git", "add", "public/version.json", "public/data.json")
     if sh("git", "diff", "--cached", "--quiet", check=False).returncode:
         sh("git", "commit", "-m", msg)
-        r = sh("git", "push", check=False)
-        if r.returncode: log("git push 失敗", r.stderr[-500:])
+    # GitHub 上可能有別處推的 commit（2026-12-15 發生過）：先合併再推，避免 push 失敗後用舊頁面部署蓋掉
+    r = sh("git", "pull", "--rebase", "--autostash", "-q", check=False)
+    if r.returncode:
+        sh("git", "rebase", "--abort", check=False)
+        log("git pull --rebase 失敗", r.stderr[-500:])
+        notify("健保給付規定：GitHub 有衝突", "本機與 GitHub 分歧，未部署，請手動合併")
+        return
+    r = sh("git", "push", check=False)
+    if r.returncode: log("git push 失敗", r.stderr[-500:])
     if deploy:
         r = sh("npx", "--yes", "wrangler", "deploy", check=False)
         if r.returncode:
